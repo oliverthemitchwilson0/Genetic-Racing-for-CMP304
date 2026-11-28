@@ -25,7 +25,6 @@ public class SimulationManager : MonoBehaviour
     public Slider mutateThresholdSlider;
     public Slider geneMutateOffsetSlider;
     public TextMeshProUGUI simSpeedFeedback;
-    public TextMeshProUGUI populationFeedback;
     public TextMeshProUGUI transferRatioFeedback;
     public TextMeshProUGUI mutateThresholdFeedback;
     public TextMeshProUGUI geneMutateOffsetFeedback;
@@ -157,9 +156,9 @@ public class SimulationManager : MonoBehaviour
         geneMutateOffset = Mathf.RoundToInt(geneMutateOffsetSlider.value);
 
         simSpeedFeedback.text = Math.Round(simulationSpeed, 2).ToString();
-        transferRatioFeedback.text = transferRatio.ToString();
-        mutateThresholdFeedback.text = mutateThreshold.ToString();
-        geneMutateOffsetFeedback.text = geneMutateOffset.ToString();
+        transferRatioFeedback.text = transferRatio.ToString() + "/100";
+        mutateThresholdFeedback.text = mutateThreshold.ToString() + "/100";
+        geneMutateOffsetFeedback.text = geneMutateOffset.ToString() + "/100";
     }
 
     private void LogGenerationFitness() 
