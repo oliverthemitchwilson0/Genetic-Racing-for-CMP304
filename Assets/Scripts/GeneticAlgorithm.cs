@@ -64,7 +64,7 @@ public class GeneticAlgorithm<T>
         //Create array of the next generation.
         Individual<T>[] nextGeneration = new Individual<T>[maxPopulationSize];
 
-        //Transfer percentage of top individuals to the next generation (Eliptism).
+        //Transfer percentage of top individuals to the next generation (Elitism).
         int transferCount = maxPopulationSize * transferRatio / 100;
         Array.Copy(population, 0, nextGeneration, 0, transferCount);
 

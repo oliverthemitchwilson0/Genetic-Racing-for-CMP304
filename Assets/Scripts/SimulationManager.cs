@@ -1,5 +1,5 @@
 using System;
-using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,16 +9,26 @@ public class SimulationManager : MonoBehaviour
     [Header("Simulation Config")]
     public float simulationSpeed = 1f;
     public GameObject carPrefab;
-    public int simulationCount;
+    public int populationCount;
     public int geneCount;
     public int transferRatio;
     public int tournamentSize;
     public int mutateThreshold;
-    public int geneModifyRatio;
+    public int geneMutateOffset;
 
     //Config - UI
     [Header("UI")]
+    public TMP_InputField populationCountField;
     public Slider simSpeedSlider;
+    public Slider populationCountSlider;
+    public Slider transferRatioSlider;
+    public Slider mutateThresholdSlider;
+    public Slider geneMutateOffsetSlider;
+    public TextMeshProUGUI simSpeedFeedback;
+    public TextMeshProUGUI populationFeedback;
+    public TextMeshProUGUI transferRatioFeedback;
+    public TextMeshProUGUI mutateThresholdFeedback;
+    public TextMeshProUGUI geneMutateOffsetFeedback;
     public bool logFitness;
 
     //Members
@@ -28,31 +38,48 @@ public class SimulationManager : MonoBehaviour
     private AIController[] controllers;
     private AIFitness[] aiFitness;
 
+    //Members - Loggign
+    private readonly string fitnessFilename = "FitnessLog.csv";
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         string str = Application.persistentDataPath;
         Debug.Log(str);
+
+        populationCountField.text = populationCount.ToString();
+        simSpeedSlider.value = simulationSpeed;
+        transferRatioSlider.value = transferRatio;
+        mutateThresholdSlider.value = mutateThreshold;
+        geneMutateOffsetSlider.value = geneMutateOffset;
     }
 
     // Update is called once per frame
     void Update()
     {
+        UpdateUI();
         UpdateSimulation();
     }
 
     public void BeginSimulation()
     {
         if (simulationInProgress) return;
-        algorithm = new GeneticAlgorithm<float>(simulationCount, geneCount, GeneGenerator, GeneMutator, transferRatio, tournamentSize, mutateThreshold);
+        FileLogging.DeleteFile(fitnessFilename);
+        algorithm = new GeneticAlgorithm<float>(populationCount, geneCount, GeneGenerator, GeneMutator, transferRatio, tournamentSize, mutateThreshold);
         CreateNewSimulationObjects();
         simulationInProgress = true;
+    }
+
+    public void ResetSimulation()
+    {
+        DestroySimulationObjects();
+        simulationInProgress = false;
     }
 
     public void UpdateSimulation() 
     {
         if (!simulationInProgress) return;
-        if (simulationCount == 0) return;
+        if (populationCount == 0) return;
 
         Time.timeScale = simSpeedSlider.value;
 
@@ -63,10 +90,10 @@ public class SimulationManager : MonoBehaviour
                 inactiveCounter++;
         }
 
-        if (inactiveCounter == simulationCount)
+        if (inactiveCounter == populationCount)
         {
             //Assign each Induvidual's fitness with the evaluated fitness.
-            for (int i = 0; i < simulationCount; i++)
+            for (int i = 0; i < populationCount; i++)
             {
                 algorithm.population[i].fitness = aiFitness[i].EvaluateFitness();
             }
@@ -76,11 +103,7 @@ public class SimulationManager : MonoBehaviour
 
             algorithm.Process();
 
-            //Reset sim
-            for (int i = 0; i < simulationCount; i++)
-            {
-                DestroyImmediate(objects[i]);
-            }
+            DestroySimulationObjects();
 
             CreateNewSimulationObjects();
         }
@@ -88,17 +111,29 @@ public class SimulationManager : MonoBehaviour
 
     private void CreateNewSimulationObjects() 
     {
-        objects = new GameObject[simulationCount];
-        controllers = new AIController[simulationCount];
-        aiFitness = new AIFitness[simulationCount];
+        objects = new GameObject[populationCount];
+        controllers = new AIController[populationCount];
+        aiFitness = new AIFitness[populationCount];
 
-        for (int i = 0; i < simulationCount; i++)
+        for (int i = 0; i < populationCount; i++)
         {
             objects[i] = Instantiate(carPrefab, transform.position, transform.rotation);
             controllers[i] = objects[i].GetComponent<AIController>();
             aiFitness[i] = objects[i].GetComponent<AIFitness>();
             controllers[i].genes = algorithm.population[i].genes;
         }
+    }
+
+    private void DestroySimulationObjects() 
+    {
+        for (int i = 0; i < populationCount; i++)
+        {
+            DestroyImmediate(objects[i]);
+        }
+
+        objects = null;
+        controllers = null;
+        aiFitness = null;
     }
 
     float GeneGenerator()
@@ -108,17 +143,34 @@ public class SimulationManager : MonoBehaviour
 
     float GeneMutator(float gene) 
     {
-        float mutation = geneModifyRatio / 100f;
+        float mutation = geneMutateOffset / 100f;
         return Math.Clamp(gene += UnityEngine.Random.Range(-mutation, mutation), -1f, 1f);
+    }
+
+    public void UpdateUI() 
+    {
+
+        populationCount = int.Parse(populationCountField.text);
+        simulationSpeed = simSpeedSlider.value;
+        transferRatio = Mathf.RoundToInt(transferRatioSlider.value);
+        mutateThreshold = Mathf.RoundToInt(mutateThresholdSlider.value);
+        geneMutateOffset = Mathf.RoundToInt(geneMutateOffsetSlider.value);
+
+        simSpeedFeedback.text = Math.Round(simulationSpeed, 2).ToString();
+        transferRatioFeedback.text = transferRatio.ToString();
+        mutateThresholdFeedback.text = mutateThreshold.ToString();
+        geneMutateOffsetFeedback.text = geneMutateOffset.ToString();
     }
 
     private void LogGenerationFitness() 
     {
-        string path = Application.persistentDataPath + "/FitnessLog.txt";
+        string headerContent = "Generation, Best Fitness, Average Fitness, Fastest Time";
+        FileLogging.CreateCSV(fitnessFilename, headerContent);
+
 
         //Temp
         float bestTime = float.MinValue;
-        for (int i = 0; i < simulationCount; i++)
+        for (int i = 0; i < populationCount; i++)
         {
             if(aiFitness[i].FinishTime() > bestTime) 
             {
@@ -126,18 +178,15 @@ public class SimulationManager : MonoBehaviour
             }
         }
 
-        string[] content =
+        string[] bodyContent =
         {
-            "Generation: " + algorithm.generation.ToString(),
-            "   Best Fitness: " + algorithm.GetBestFitness().ToString(),
-            "   Average Fitness: " + algorithm.GetAverageFitness().ToString(),
-            "   Best Time: " + bestTime.ToString(),
+            String.Join(",", algorithm.generation.ToString(), algorithm.GetBestFitness().ToString(), algorithm.GetAverageFitness().ToString(), bestTime.ToString()),
         };
 
-        File.AppendAllLines(path, content);
-
-        //Debug.Log(path);
+        FileLogging.AppendCSV(fitnessFilename, bodyContent);
     }
+
+    //UI
 
     public void OnLogFitnessToggle(bool value) 
     {
