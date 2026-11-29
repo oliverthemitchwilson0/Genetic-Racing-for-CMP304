@@ -67,7 +67,7 @@ public class SimulationManager : MonoBehaviour
     {
         if (simulationInProgress) return;
         FileLogging.DeleteFile(fitnessFilename);
-        algorithm = new GeneticAlgorithm<float>(populationCount, geneCount, GeneGenerator, GeneMutator, transferRatio, tournamentSize, mutateThreshold);
+        algorithm = new GeneticAlgorithm<float>(populationCount, geneCount, GeneGenerator, OffsetMutation, transferRatio, tournamentSize, mutateThreshold);
         CreateNewSimulationObjects();
         simulationInProgress = true;
     }
@@ -152,7 +152,7 @@ public class SimulationManager : MonoBehaviour
         return UnityEngine.Random.Range(-1f, 1f);
     }
 
-    float GeneMutator(float gene) 
+    float OffsetMutation(float gene) 
     {
         float mutation = geneMutateOffset / 100f;
         return Math.Clamp(gene += UnityEngine.Random.Range(-mutation, mutation), -1f, 1f);

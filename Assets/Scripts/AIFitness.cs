@@ -6,11 +6,18 @@ public class AIFitness : MonoBehaviour
     [Header("Weighting Values")]
     public FitnessConfig weightConfig;
 
+    private CheckpointManager checkpointManager;
+
     //Members
     private int checkpointsReached { get; set; } = 0;
     private int nextCheckpoint { get; set; } = 0;
     private int lapsCompleted { get; set; } = 0;
     private float timeAlive { get; set; } = 0;
+
+    private void Start()
+    {
+        checkpointManager = GameObject.Find("Checkpoint Manager").GetComponent<CheckpointManager>();
+    }
 
     private void FixedUpdate()
     {
@@ -40,7 +47,13 @@ public class AIFitness : MonoBehaviour
     public int EvaluateFitness() 
     {
         int fitness = 0;
+
+        //Total checkpoints reached.
         fitness += checkpointsReached * weightConfig.checkpointWeight;
+
+        //Distance to next checkpoint.
+        fitness += Mathf.RoundToInt(checkpointManager.PercentageToNextCheckpoint(nextCheckpoint, gameObject.transform.position) * weightConfig.checkpointWeight);
+
         fitness += (lapsCompleted >= 3) ? Mathf.RoundToInt(weightConfig.fastTimeWeight / timeAlive) : 0;
         return fitness;
     }

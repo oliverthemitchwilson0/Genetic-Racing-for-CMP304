@@ -1,2 +1,7 @@
-* Make Track with difficulties in-between both tracks.
-* Add a handful extra GA settings.
+* Make Track with difficulties in-between both tracks. Done - Might Have to be done again.
+* Add distance to next checkpoint to fitness function.
+* Add a swap mutation.
+
+Consider
+* Turn throttle & steering gene pairs into a struct.
+* Add Multi-point crossover.
