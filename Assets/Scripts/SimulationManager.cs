@@ -10,6 +10,7 @@ public class SimulationManager : MonoBehaviour
     [Header("Simulation Config")]
     public float simulationSpeed = 1f;
     public GameObject carPrefab;
+    public int maxGenerations;
     public int populationCount;
     public int geneCount;
     public int transferRatio;
@@ -20,6 +21,7 @@ public class SimulationManager : MonoBehaviour
 
     //Config - UI
     [Header("UI")]
+    public TMP_InputField maxGenerationField;
     public TMP_InputField populationCountField;
     public Slider simSpeedSlider;
     public Slider transferRatioSlider;
@@ -47,6 +49,7 @@ public class SimulationManager : MonoBehaviour
         Debug.Log(str);
 
         populationCountField.text = populationCount.ToString();
+        maxGenerationField.text = maxGenerations.ToString();
         simSpeedSlider.value = simulationSpeed;
         transferRatioSlider.value = transferRatio;
         mutateThresholdSlider.value = mutateThreshold;
@@ -79,6 +82,12 @@ public class SimulationManager : MonoBehaviour
     {
         if (!simulationInProgress) return;
         if (populationCount == 0) return;
+        if (algorithm.generation > maxGenerations) 
+        {
+            Debug.Log("Simulation Finished");
+            ResetSimulation();
+            return;
+        }
 
         Time.timeScale = simSpeedSlider.value;
 
@@ -148,7 +157,7 @@ public class SimulationManager : MonoBehaviour
 
     public void UpdateUI() 
     {
-
+        maxGenerations = int.Parse(maxGenerationField.text);
         populationCount = int.Parse(populationCountField.text);
         simulationSpeed = simSpeedSlider.value;
         transferRatio = Mathf.RoundToInt(transferRatioSlider.value);
@@ -163,7 +172,7 @@ public class SimulationManager : MonoBehaviour
 
     private void LogGenerationFitness() 
     {
-        string headerContent = "Generation, Best Fitness, Average Fitness, Fastest Time";
+        string headerContent = "Generation, Best Fitness, Average Fitness, Fastest Time\n";
         FileLogging.CreateCSV(fitnessFilename, headerContent);
 
 

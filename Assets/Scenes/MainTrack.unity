@@ -150,15 +150,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimulationManager
   simulationSpeed: 1
   carPrefab: {fileID: 7147923260868387106, guid: 8ae93d8d33e6ab3478029ab62fd794ec, type: 3}
+  maxGenerations: 100
   populationCount: 50
   geneCount: 12
   transferRatio: 5
   tournamentSize: 4
   mutateThreshold: 20
   geneMutateOffset: 15
+  logFitness: 0
+  maxGenerationField: {fileID: 790972113}
   populationCountField: {fileID: 1790686160}
   simSpeedSlider: {fileID: 502997016}
-  populationCountSlider: {fileID: 0}
   transferRatioSlider: {fileID: 1513984028}
   mutateThresholdSlider: {fileID: 1164111575}
   geneMutateOffsetSlider: {fileID: 2143107231}
@@ -166,7 +168,6 @@ MonoBehaviour:
   transferRatioFeedback: {fileID: 629567783}
   mutateThresholdFeedback: {fileID: 427666628}
   geneMutateOffsetFeedback: {fileID: 782783329}
-  logFitness: 0
 --- !u!4 &335210602
 Transform:
   m_ObjectHideFlags: 0
@@ -368,6 +369,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &790972113 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2866771839860720037, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+  m_PrefabInstance: {fileID: 7388940686435953118}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_InputField
 --- !u!1 &947710462
 GameObject:
   m_ObjectHideFlags: 0
