@@ -134,9 +134,12 @@ public class SimulationManager : MonoBehaviour
 
     private void DestroySimulationObjects() 
     {
-        for (int i = 0; i < populationCount; i++)
+        if (objects != null)
         {
-            DestroyImmediate(objects[i]);
+            for (int i = 0; i < populationCount; i++)
+            {
+                Destroy(objects[i]);
+            }
         }
 
         objects = null;

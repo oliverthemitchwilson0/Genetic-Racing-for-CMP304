@@ -1,0 +1,1 @@
+Create a handful of settings for GA, run through each settings on each track, evaluate AI Fitness, Fastest Time and Slowest Time, See where the fastest and slowest time starts to converge.
