@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using Unity.IntegerTime;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -167,14 +168,16 @@ public class SimulationManager : MonoBehaviour
 
 
         //Temp
-        float bestTime = float.MinValue;
+        float bestTime = float.MaxValue;
         for (int i = 0; i < populationCount; i++)
         {
-            if(aiFitness[i].FinishTime() > bestTime) 
+            float time = aiFitness[i].FinishTime();
+            if (time > 0f && time < bestTime) 
             {
                 bestTime = aiFitness[i].FinishTime();
             }
         }
+        if(bestTime == float.MaxValue) bestTime = 0f;
 
         string[] bodyContent =
         {

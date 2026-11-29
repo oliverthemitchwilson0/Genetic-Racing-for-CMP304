@@ -171,6 +171,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 5767679161666761531, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 335210601}
+    - target: {fileID: 5767679161666761531, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnLogFitnessToggle
+      objectReference: {fileID: 0}
     - target: {fileID: 5824585919650982165, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: m_Pivot.x
       value: 0
