@@ -15,12 +15,12 @@ public class SimulationManager : MonoBehaviour
     public int tournamentSize;
     public int mutateThreshold;
     public int geneMutateOffset;
+    public bool logFitness;
 
     //Config - UI
     [Header("UI")]
     public TMP_InputField populationCountField;
     public Slider simSpeedSlider;
-    public Slider populationCountSlider;
     public Slider transferRatioSlider;
     public Slider mutateThresholdSlider;
     public Slider geneMutateOffsetSlider;
@@ -28,7 +28,6 @@ public class SimulationManager : MonoBehaviour
     public TextMeshProUGUI transferRatioFeedback;
     public TextMeshProUGUI mutateThresholdFeedback;
     public TextMeshProUGUI geneMutateOffsetFeedback;
-    public bool logFitness;
 
     //Members
     private bool simulationInProgress { get; set; } = false;
