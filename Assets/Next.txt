@@ -1,5 +1,9 @@
+Done:
 * Make Track with difficulties in-between both tracks. Done - Might Have to be done again.
 * Add distance to next checkpoint to fitness function. Done
+* Add toggle for debug rays.
+* Add Finish line graphic
+
+To Do:
 * Add extra crossover method, with UI
 * Add extra gene mutator with UI
-* Add toggle for debug rays.

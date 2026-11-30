@@ -12,6 +12,7 @@ public class AIController : MonoBehaviour
 
     //Debug Drawing
     [Header("Debug Ray Drawing")]
+    private bool drawRays;
     public LineRenderer[] lines;
 
     //Member
@@ -68,12 +69,15 @@ public class AIController : MonoBehaviour
             rayResults[i] = hit ? hit.fraction : 1f;
 
             //Game Debug Draw
-            Vector3 hitPosition = rayStartPosition + rayDirection * rayConfig.rayDistances[i];
-            Color color = hit ? Color.green : Color.red;
-            lines[i].SetPosition(0, rayStartPosition);
-            lines[i].SetPosition(1, hitPosition);
-            lines[i].startColor = color;
-            lines[i].endColor = color;
+            if (drawRays)
+            {
+                Vector3 hitPosition = rayStartPosition + rayDirection * rayConfig.rayDistances[i];
+                Color color = hit ? Color.green : Color.red;
+                lines[i].SetPosition(0, rayStartPosition);
+                lines[i].SetPosition(1, hitPosition);
+                lines[i].startColor = color;
+                lines[i].endColor = color;
+            }
         }
     }
 
@@ -124,5 +128,11 @@ public class AIController : MonoBehaviour
             for(int i = 0; i < lines.Length; i++)
                 lines[i].enabled = false;
         }
+    }
+
+    public void SetDrawDebugRays(bool value) 
+    {
+        drawRays = value;
+        foreach (LineRenderer line in lines) line.enabled = value;
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using Unity.IntegerTime;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +18,8 @@ public class SimulationManager : MonoBehaviour
     public int tournamentSize;
     public int mutateThreshold;
     public int geneMutateOffset;
-    public bool logFitness;
+    private bool logFitness;
+    private bool drawRays;
 
     //Config - UI
     [Header("UI")]
@@ -130,6 +132,8 @@ public class SimulationManager : MonoBehaviour
             aiFitness[i] = objects[i].GetComponent<AIFitness>();
             controllers[i].genes = algorithm.population[i].genes;
         }
+
+        SetControllerDrawRays(drawRays);
     }
 
     private void DestroySimulationObjects() 
@@ -204,5 +208,18 @@ public class SimulationManager : MonoBehaviour
     public void OnLogFitnessToggle(bool value) 
     {
         logFitness = value;
+    }
+
+    public void OnDrawInputVisuals(bool value) 
+    {
+        drawRays = value;
+        if (objects != null)
+            SetControllerDrawRays(value);
+    }
+
+    //Sets all draw rays in active controllers.
+    public void SetControllerDrawRays(bool value) 
+    {
+        foreach (var controller in controllers) controller.SetDrawDebugRays(value);
     }
 }
