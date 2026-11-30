@@ -67,9 +67,6 @@ public class AIController : MonoBehaviour
             RaycastHit2D hit = Physics2D.Raycast(rayStartPosition, rayDirection, rayConfig.rayDistances[i], rayConfig.trackLayer);
             rayResults[i] = hit ? hit.fraction : 1f;
 
-            //Editor Debug Draw
-            Debug.DrawRay(rayStartPosition, rayDirection * rayConfig.rayDistances[i], hit ? Color.green : Color.red);
-
             //Game Debug Draw
             Vector3 hitPosition = rayStartPosition + rayDirection * rayConfig.rayDistances[i];
             Color color = hit ? Color.green : Color.red;
@@ -112,13 +109,17 @@ public class AIController : MonoBehaviour
         }
     }
 
-    public void SetActive(bool active) 
+    public void SetActive(bool activeIn) 
     {
-        isActive = active;
-        if (!active) 
+        isActive = activeIn;
+        if (!activeIn) //If state set to not active
         {
+            //Stop Car Controller
             carController.SetThrottleInput(0f);
             carController.SetSteeringInput(0f);
+            carController.StopBody();
+
+            //Set sprite colour grey and disable debug rendering lines.
             GetComponent<SpriteRenderer>().color = Color.gray;
             for(int i = 0; i < lines.Length; i++)
                 lines[i].enabled = false;

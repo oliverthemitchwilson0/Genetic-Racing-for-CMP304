@@ -6,6 +6,7 @@ public class CheckpointManager : MonoBehaviour
     [Header("Config")]
     public GameObject[] checkpoints;
 
+    //Returns normalised percentage between 0f, 1f.
     public float PercentageToNextCheckpoint(int nextCheckpoint, Vector3 inputPosition) 
     {
         //Gather Checkpoints.
@@ -18,7 +19,7 @@ public class CheckpointManager : MonoBehaviour
         Vector3 path = nextCheckpointPosition - lastCheckpointPosition;
         Vector3 relativePlayerPosition = inputPosition - lastCheckpointPosition;
 
-        //Project.
+        //Project object position along path.
         float progress = Vector3.Dot(relativePlayerPosition, path) / Vector3.Dot(path, path);
 
         return Mathf.Clamp(progress, 0f, 1f);

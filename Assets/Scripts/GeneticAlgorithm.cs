@@ -50,13 +50,6 @@ public class GeneticAlgorithm<T>
         Array.Sort(population, (a, b) => {
             return b.fitness.CompareTo(a.fitness);
         });
-
-        ////Test
-        //for (int i = 0; i < population.Length; i++)
-        //{
-        //    string str = i.ToString() + ": " + population[i].fitness.ToString();
-        //    Debug.Log(str);
-        //}
     }
 
     private void CreateNextGeneration()
@@ -68,8 +61,7 @@ public class GeneticAlgorithm<T>
         int transferCount = maxPopulationSize * transferRatio / 100;
         Array.Copy(population, 0, nextGeneration, 0, transferCount);
 
-        //Begin crossover between a percentage of the previous generation for the rest of the next generation.
-        //Mutate child
+        //Begin crossover between a percentage of the previous generation for the remaining population count of the next generation.
         for (int i = transferCount; i < maxPopulationSize; i++)
         {
             //Reference to parents
@@ -78,8 +70,8 @@ public class GeneticAlgorithm<T>
 
             ParentSelection(out a, out b);
 
-            Individual<T> child = SinglePointCrossover(a, b);
-            Mutate(child);
+            Individual<T> child = Crossover(a, b);
+            Mutate(child); //Mutate the generated child
 
             nextGeneration[i] = child;
         }
@@ -92,6 +84,7 @@ public class GeneticAlgorithm<T>
         Debug.Log(str);
     }
 
+    //Selects parents using the currently selected parent selection.
     private void ParentSelection(out Individual<T> a, out Individual<T> b)
     {
         a = TournamentSelection(tournamentSize);
@@ -120,6 +113,12 @@ public class GeneticAlgorithm<T>
         return population[bestIndex];
     }
 
+    //Crosses two Individuals using currently selected crossover funciton.
+    private Individual<T> Crossover(Individual<T> a, Individual<T> b) 
+    { 
+        return SinglePointCrossover(a, b);
+    }
+
     //Classes in C# are automatically passed by reference 
     private Individual<T> SinglePointCrossover(Individual<T> a, Individual<T> b)
     {
@@ -138,6 +137,7 @@ public class GeneticAlgorithm<T>
         return new Individual<T>(in crossedGenes);
     }
 
+    //Mutate child using the passed geneMutator.
     private void Mutate(Individual<T> x)
     {
         for (int i = 0; i < x.genes.Length; i++)
@@ -153,12 +153,8 @@ public class GeneticAlgorithm<T>
     {
         int bestFitness = int.MinValue;
         for (int i = 0; i < population.Length; i++) 
-        {
             if (population[i].fitness > bestFitness) 
-            {
                 bestFitness = population[i].fitness;
-            }
-        }
 
         return bestFitness;
     }

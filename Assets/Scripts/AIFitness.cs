@@ -6,6 +6,7 @@ public class AIFitness : MonoBehaviour
     [Header("Weighting Values")]
     public FitnessConfig weightConfig;
 
+    private AIController controller;
     private CheckpointManager checkpointManager;
 
     //Members
@@ -16,6 +17,7 @@ public class AIFitness : MonoBehaviour
 
     private void Start()
     {
+        controller = GetComponent<AIController>();
         checkpointManager = GameObject.Find("Checkpoint Manager").GetComponent<CheckpointManager>();
     }
 
@@ -23,9 +25,9 @@ public class AIFitness : MonoBehaviour
     {
         if (!IsActive()) return;
         TrackData();
-        if(lapsCompleted >= 3) GetComponent<AIController>().SetActive(false);
     }
-
+    
+    //Records checkpoint reached data.
     public void SignalCheckpointReached(int checkpointIndex, bool finishLine) 
     {
         if (!IsActive()) return;
@@ -40,27 +42,32 @@ public class AIFitness : MonoBehaviour
             {
                 lapsCompleted++;
                 nextCheckpoint = 0;
+                if(lapsCompleted >= 3)
+                    controller.SetActive(false);
             }
         }
     }
 
+    //Evaluates AI Controller Fitness (Fitness Function)
     public int EvaluateFitness() 
     {
         int fitness = 0;
 
-        //Total checkpoints reached.
+        //Gain fitness for each checkpoint reached around the track.
         fitness += checkpointsReached * weightConfig.checkpointWeight;
 
-        //Distance to next checkpoint.
-        fitness += Mathf.RoundToInt(checkpointManager.PercentageToNextCheckpoint(nextCheckpoint, gameObject.transform.position) * weightConfig.checkpointWeight);
+        //Gain fitness for the distance traveled to next cehckpoint.
+        float percentageToNext = checkpointManager.PercentageToNextCheckpoint(nextCheckpoint, gameObject.transform.position);
+        fitness += Mathf.RoundToInt(percentageToNext * weightConfig.checkpointWeight);
 
+        //Gain fitness for fast time completion, if track finish condition has been met (3 laps).
         fitness += (lapsCompleted >= 3) ? Mathf.RoundToInt(weightConfig.fastTimeWeight / timeAlive) : 0;
         return fitness;
     }
 
     private bool IsActive()
     {
-        return GetComponent<AIController>().isActive;
+        return controller.isActive;
     }
 
     private void TrackData() 

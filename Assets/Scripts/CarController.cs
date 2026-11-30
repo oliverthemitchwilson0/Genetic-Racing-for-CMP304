@@ -79,4 +79,10 @@ public class CarController : MonoBehaviour
     public void SetThrottleInput(float throttle) {  throttleInput = throttle; }
 
     public void SetSteeringInput(float steering) { steeringInput = steering; }
+
+    public void StopBody() 
+    {
+        currentSpeed = 0f;
+        rigidBody.linearVelocity = Vector2.zero;
+    }
 }
