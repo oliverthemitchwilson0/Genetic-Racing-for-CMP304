@@ -214,18 +214,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 335210601}
-    - target: {fileID: 540766205838780606, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResetSimulation
-      objectReference: {fileID: 0}
     - target: {fileID: 897587089130758208, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 335210601}
-    - target: {fileID: 897587089130758208, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: BeginSimulation
-      objectReference: {fileID: 0}
     - target: {fileID: 2386636241334734236, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -238,18 +230,26 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5217699278365979070, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5528021428705440138, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 5624100139846919693, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 335210601}
+    - target: {fileID: 5708195047959737497, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5767679161666761531, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 335210601}
-    - target: {fileID: 5767679161666761531, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
-      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnLogFitnessToggle
-      objectReference: {fileID: 0}
     - target: {fileID: 5824585919650982165, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -330,6 +330,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6583270482500278769, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: m_Value
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6583270482500278769, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: m_MinValue
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8003074211404874558, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -342,10 +350,6 @@ PrefabInstance:
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 335210601}
-    - target: {fileID: 9122331738683417731, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
-      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnDrawInputVisuals
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -362,6 +366,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_InputField
+--- !u!114 &150294190 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6583270482500278769, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+  m_PrefabInstance: {fileID: 30365916}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &171979153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -538,18 +553,21 @@ MonoBehaviour:
   maxGenerations: 100
   populationCount: 50
   geneCount: 12
-  transferRatio: 5
+  eliteTransferRatio: 5
   tournamentSize: 4
+  crossoverType: 0
   mutateThreshold: 20
   geneMutateOffset: 15
   maxGenerationField: {fileID: 30365917}
   populationCountField: {fileID: 952123624}
   simSpeedSlider: {fileID: 582551257}
-  transferRatioSlider: {fileID: 383881752}
+  eliteTransferRatioSlider: {fileID: 383881752}
+  tournamentSizeSlider: {fileID: 150294190}
   mutateThresholdSlider: {fileID: 455779343}
   geneMutateOffsetSlider: {fileID: 1717892991}
   simSpeedFeedback: {fileID: 2008840002}
-  transferRatioFeedback: {fileID: 1296157056}
+  eliteTransferRatioFeedback: {fileID: 1296157056}
+  tournamentSizeFeedback: {fileID: 2042090156}
   mutateThresholdFeedback: {fileID: 969234961}
   geneMutateOffsetFeedback: {fileID: 1210076205}
 --- !u!4 &335210602
@@ -1731,6 +1749,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5379065332060325451, guid: d006a03679e7e874895f2e18e5b28d64, type: 3}
   m_PrefabInstance: {fileID: 2031350868}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2042090156 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6134433868581540447, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+  m_PrefabInstance: {fileID: 30365916}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &2126263848
 PrefabInstance:
   m_ObjectHideFlags: 0

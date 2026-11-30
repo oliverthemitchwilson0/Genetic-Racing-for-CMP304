@@ -3,8 +3,8 @@ Done:
 * Add distance to next checkpoint to fitness function. Done
 * Add toggle for debug rays.
 * Add Finish line graphic
+* Add extra crossover method, with UI
+* Add slowest finish time and number of cars finishing to data collection.
 
 To Do:
-* Add extra crossover method, with UI
 * Add extra gene mutator with UI
-* Add slowest finish time and number of cars finishing to data collection.

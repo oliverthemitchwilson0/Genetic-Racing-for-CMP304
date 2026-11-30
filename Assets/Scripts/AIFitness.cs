@@ -58,7 +58,7 @@ public class AIFitness : MonoBehaviour
 
         //Gain fitness for the distance traveled to next cehckpoint.
         float percentageToNext = checkpointManager.PercentageToNextCheckpoint(nextCheckpoint, gameObject.transform.position);
-        fitness += Mathf.RoundToInt(percentageToNext * weightConfig.checkpointWeight);
+        fitness += Mathf.RoundToInt(percentageToNext * weightConfig.distanceToNextCheckpointWeight);
 
         //Gain fitness for fast time completion, if track finish condition has been met (3 laps).
         fitness += (lapsCompleted >= 3) ? Mathf.RoundToInt(weightConfig.fastTimeWeight / timeAlive) : 0;
@@ -73,6 +73,11 @@ public class AIFitness : MonoBehaviour
     private void TrackData() 
     {
         timeAlive += Time.fixedDeltaTime;
+    }
+
+    public bool HasFinished() 
+    {
+        return (lapsCompleted >= 3);
     }
 
     public float FinishTime() 

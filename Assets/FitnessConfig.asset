@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: FitnessConfig
   m_EditorClassIdentifier: Assembly-CSharp::FitnessConfig
   checkpointWeight: 100
-  fastTimeWeight: 100000
+  distanceToNextCheckpointWeight: 50
+  fastTimeWeight: 10000

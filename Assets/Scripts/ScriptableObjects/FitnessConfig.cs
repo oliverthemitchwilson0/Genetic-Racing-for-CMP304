@@ -4,5 +4,6 @@ using UnityEngine;
 public class FitnessConfig : ScriptableObject
 {
     public int checkpointWeight;
+    public int distanceToNextCheckpointWeight;
     public int fastTimeWeight;
 }

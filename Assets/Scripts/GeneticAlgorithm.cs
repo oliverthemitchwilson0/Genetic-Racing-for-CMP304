@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Assertions.Must;
 
 //Come back to this later: https://stackoverflow.com/questions/14622342/elitism-in-ga-should-i-let-the-elites-be-selected-as-parents
 //https://www.geeksforgeeks.org/dsa/genetic-algorithms/
@@ -10,21 +11,23 @@ public class GeneticAlgorithm<T>
     private Func<T, T> geneMutator;
     private int maxPopulationSize { get; set; }
     private int individualGeneCount { get; set; }
-    private int transferRatio { get; set; }
+    private int eliteTransferRatio { get; set; }
     private int tournamentSize { get; set; }
     private int mutateThreshold { get; set; }
+    private CrossoverType crossoverType { get; set; } = CrossoverType.Singlepoint;
 
     //Members
     public int generation { get; set; }
     public Individual<T>[] population { get; private set; }
 
-    public GeneticAlgorithm(int populationSize, int geneCount, Func<T> geneGenerator, Func<T, T> geneMutator, int transferRatio, int tournamentSize, int mutateThreshold)
+    public GeneticAlgorithm(int populationSize, int geneCount, Func<T> geneGenerator, Func<T, T> geneMutator, int eliteTransferRatio, int tournamentSize, CrossoverType crossoverType, int mutateThreshold)
     {
         maxPopulationSize = populationSize;
         individualGeneCount = geneCount;
         this.geneGenerator = geneGenerator;
         this.geneMutator = geneMutator;
-        this.transferRatio = transferRatio;
+        this.eliteTransferRatio = eliteTransferRatio;
+        this.crossoverType = crossoverType;
         this.tournamentSize = tournamentSize;
         this.mutateThreshold = mutateThreshold;
         generation = 1;
@@ -58,7 +61,7 @@ public class GeneticAlgorithm<T>
         Individual<T>[] nextGeneration = new Individual<T>[maxPopulationSize];
 
         //Transfer percentage of top individuals to the next generation (Elitism).
-        int transferCount = maxPopulationSize * transferRatio / 100;
+        int transferCount = maxPopulationSize * eliteTransferRatio / 100;
         Array.Copy(population, 0, nextGeneration, 0, transferCount);
 
         //Begin crossover between a percentage of the previous generation for the remaining population count of the next generation.
@@ -115,14 +118,23 @@ public class GeneticAlgorithm<T>
 
     //Crosses two Individuals using currently selected crossover funciton.
     private Individual<T> Crossover(Individual<T> a, Individual<T> b) 
-    { 
+    {
+        switch (crossoverType) 
+        {
+            case (CrossoverType.Singlepoint):
+                return SinglePointCrossover(a, b);
+            case(CrossoverType.Multipoint):
+                return MultiPointCrossover(a, b);
+        }
+
+        //Should never reach here.
         return SinglePointCrossover(a, b);
     }
 
     //Classes in C# are automatically passed by reference 
     private Individual<T> SinglePointCrossover(Individual<T> a, Individual<T> b)
     {
-        //Select random cut point oof gene length.
+        //Select random cut point of gene length.
         int geneLength = a.genes.Length;
         int cutPoint = UnityEngine.Random.Range(1, geneLength);
 
@@ -132,6 +144,35 @@ public class GeneticAlgorithm<T>
         //Crossover genes of parent a and b using cutoff point.
         Array.Copy(a.genes, 0, crossedGenes, 0, cutPoint);
         Array.Copy(b.genes, cutPoint, crossedGenes, cutPoint, geneLength - cutPoint);
+
+        //Return new Individual with gene array.
+        return new Individual<T>(in crossedGenes);
+    }
+
+    private Individual<T> MultiPointCrossover(Individual<T> a, Individual<T> b) 
+    {
+        //Select random cut points of gene length.
+        int geneLength = a.genes.Length;
+        int cutPointA = UnityEngine.Random.Range(1, geneLength);
+        int cutPointB = UnityEngine.Random.Range(1, geneLength);
+
+        //Reselect cutPointB if it is the same as A
+        while (cutPointB == cutPointA) cutPointB = UnityEngine.Random.Range(1, geneLength);
+
+        //Swap points if B is smaller than A
+        if(cutPointB < cutPointA) 
+        {
+            int buff = cutPointA;
+            cutPointA = cutPointB;
+            cutPointB = buff;
+        }
+
+        //Create new gene array.
+        T[] crossedGenes = new T[geneLength];
+
+        //Crossover genes of parent a and b using cutoff points.
+        Array.Copy(a.genes, crossedGenes, a.genes.Length);
+        Array.Copy(b.genes, cutPointA, crossedGenes, cutPointA, cutPointB - cutPointA);
 
         //Return new Individual with gene array.
         return new Individual<T>(in crossedGenes);

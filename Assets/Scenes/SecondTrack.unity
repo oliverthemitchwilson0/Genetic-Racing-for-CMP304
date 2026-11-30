@@ -219,18 +219,21 @@ MonoBehaviour:
   maxGenerations: 100
   populationCount: 50
   geneCount: 12
-  transferRatio: 5
+  eliteTransferRatio: 5
   tournamentSize: 4
+  crossoverType: 0
   mutateThreshold: 20
   geneMutateOffset: 15
   maxGenerationField: {fileID: 790972113}
   populationCountField: {fileID: 1790686160}
   simSpeedSlider: {fileID: 502997016}
-  transferRatioSlider: {fileID: 1513984028}
+  eliteTransferRatioSlider: {fileID: 1513984028}
+  tournamentSizeSlider: {fileID: 7388940686435953120}
   mutateThresholdSlider: {fileID: 1164111575}
   geneMutateOffsetSlider: {fileID: 2143107231}
   simSpeedFeedback: {fileID: 1087038340}
-  transferRatioFeedback: {fileID: 629567783}
+  eliteTransferRatioFeedback: {fileID: 629567783}
+  tournamentSizeFeedback: {fileID: 7388940686435953119}
   mutateThresholdFeedback: {fileID: 427666628}
   geneMutateOffsetFeedback: {fileID: 782783329}
 --- !u!4 &335210602
@@ -1583,6 +1586,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 5624100139846919693, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 335210601}
+    - target: {fileID: 5624100139846919693, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnCrossoverTypeSwitch
+      objectReference: {fileID: 0}
     - target: {fileID: 5767679161666761531, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1688,6 +1699,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+--- !u!114 &7388940686435953119 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6134433868581540447, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+  m_PrefabInstance: {fileID: 7388940686435953118}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &7388940686435953120 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6583270482500278769, guid: fc79387ad5e4fca468da1e63958f77bf, type: 3}
+  m_PrefabInstance: {fileID: 7388940686435953118}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
