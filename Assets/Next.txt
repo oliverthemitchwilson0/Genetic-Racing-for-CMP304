@@ -7,3 +7,4 @@ Done:
 To Do:
 * Add extra crossover method, with UI
 * Add extra gene mutator with UI
+* Add slowest finish time and number of cars finishing to data collection.
