@@ -9,6 +9,7 @@ public class SimulationManager : MonoBehaviour
 {
     //Config
     [Header("Simulation Config")]
+    public float waveTimeLimit = 120f;
     public float simulationSpeed = 1f;
     public GameObject carPrefab;
     public int maxGenerations;
@@ -39,6 +40,7 @@ public class SimulationManager : MonoBehaviour
 
     //Members
     private bool simulationInProgress { get; set; } = false;
+    private float currentWaveTime = 0f;
     private GeneticAlgorithm<float> algorithm;
     private GameObject[] objects;
     private AIController[] controllers;
@@ -78,7 +80,16 @@ public class SimulationManager : MonoBehaviour
     {
         if (simulationInProgress) return;
         if (populationCount == 0) return;
-        algorithm = new GeneticAlgorithm<float>(populationCount, geneCount, GeneGenerator, OffsetMutation, eliteTransferRatio, tournamentSize, crossoverType, mutateThreshold);
+        algorithm = new GeneticAlgorithm<float>(
+            populationCount, 
+            geneCount, 
+            GeneGenerator, 
+            OffsetMutation, 
+            eliteTransferRatio, 
+            tournamentSize, 
+            crossoverType, 
+            mutateThreshold
+        );
         CreateNewSimulationObjects();
         simulationInProgress = true;
 
@@ -90,8 +101,10 @@ public class SimulationManager : MonoBehaviour
 
     public void ResetSimulation()
     {
+        algorithm = null;
         DestroySimulationObjects();
         simulationInProgress = false;
+        currentWaveTime = 0f;
     }
 
     public void UpdateSimulation() 
@@ -103,6 +116,8 @@ public class SimulationManager : MonoBehaviour
             ResetSimulation();
             return;
         }
+
+        currentWaveTime += Time.deltaTime;
 
         if (IsGenerationFinished())
         {
@@ -116,6 +131,8 @@ public class SimulationManager : MonoBehaviour
             DestroySimulationObjects();
 
             CreateNewSimulationObjects();
+
+            currentWaveTime = 0f;
         }
     }
 
@@ -148,13 +165,13 @@ public class SimulationManager : MonoBehaviour
     private bool IsGenerationFinished() 
     {
         int inactiveCounter = 0;
-        foreach (GameObject car in objects)
+        for (int i = 0; i < populationCount; i++)
         {
-            if (!car.GetComponent<AIController>().isActive)
+            if (!controllers[i].isActive)
                 inactiveCounter++;
         }
 
-        return (inactiveCounter == populationCount);
+        return (inactiveCounter == populationCount) || currentWaveTime >= waveTimeLimit;
     }
 
     private void DestroySimulationObjects() 

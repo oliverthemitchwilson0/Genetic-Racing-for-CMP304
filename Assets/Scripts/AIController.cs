@@ -42,9 +42,6 @@ public class AIController : MonoBehaviour
         if (!isActive) return;
         if (genes.Length == 0) return;
 
-        carController.SetThrottleInput(1f);
-        carController.SetSteeringInput(0f);
-
         //AI Process
         ProcessRayInput();
         ProcessDescision();
